@@ -5,6 +5,12 @@ import GAME_CONFIG from '@/constants/gameConfig'
 import { LaserConfig, LinearSlopePointConfig } from '@/types/game';
 import { getLinePropsFromConfig } from '@/physics/linearAnalysis';
 
+const toCssHex = (hex: number): string => `#${hex.toString(16).padStart(6, '0')}`;
+
+const primaryColor = toCssHex(GAME_CONFIG.ANCHOR_COLORS.PRIMARY);
+const secondaryColor = toCssHex(GAME_CONFIG.ANCHOR_COLORS.SECONDARY);
+const interceptColor = toCssHex(GAME_CONFIG.ANCHOR_COLORS.INTERCEPT);
+
 interface EquationInputProps {
   config: LaserConfig;
   onSet: (inputs: Record<string, string>) => boolean;
@@ -189,11 +195,11 @@ export default function EquationInput({ config, onSet, onShow }: EquationInputPr
               {renderInput('slope', () => config.slope ?? 0)}
             </div>
             <div className="flex items-center gap-1">
-              <span>・(</span>
+              <span className="font-bold" style={{ color: primaryColor }}>・(</span>
               {renderInput('point_x', () => config.point?.x ?? 0)}
-              <span>, </span>
+              <span className="font-bold" style={{ color: primaryColor }}>, </span>
               {renderInput('point_y', () => config.point?.y ?? 0)}
-              <span> )を通る</span>
+              <span className="font-bold" style={{ color: primaryColor }}>)を通る</span>
             </div>
             </>
           )}
@@ -204,7 +210,7 @@ export default function EquationInput({ config, onSet, onShow }: EquationInputPr
               {renderInput('slope', () => config.slope ?? 0)}
             </div>
             <div className="flex items-center gap-1">
-              <span>・切片</span>
+              <span className="font-bold" style={{ color: interceptColor }}>・切片</span>
               {renderInput('intercept', () => config.intercept ?? 0)}
             </div>
             </>
@@ -212,18 +218,18 @@ export default function EquationInput({ config, onSet, onShow }: EquationInputPr
           {config.mode === 'two-points' && (
             <>
             <div className="flex items-center gap-1">
-              <span>・(</span>
+              <span className="font-bold" style={{ color: primaryColor }}>・(</span>
               {renderInput('p1_x', () => config.p1?.x ?? 0)}
-              <span>, </span>
+              <span className="font-bold" style={{ color: primaryColor }}>, </span>
               {renderInput('p1_y', () => config.p1?.y ?? 0)}
-              <span>)を通る</span>
+              <span className="font-bold" style={{ color: primaryColor }}>)を通る</span>
             </div>
             <div className="flex items-center gap-1">
-              <span>・(</span>
+              <span className="font-bold" style={{ color: secondaryColor }}>・(</span>
               {renderInput('p2_x', () => config.p2?.x ?? 0)}
-              <span>, </span>
+              <span className="font-bold" style={{ color: secondaryColor }}>, </span>
               {renderInput('p2_y', () => config.p2?.y ?? 0)}
-              <span>)を通る</span>
+              <span className="font-bold" style={{ color: secondaryColor }}>)を通る</span>
             </div>
             </>
           )}

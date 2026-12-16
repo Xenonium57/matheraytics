@@ -8,8 +8,7 @@ import GAME_CONFIG from '@/constants/gameConfig';
 import { getStageConfig } from '@/constants/stages';
 import updateGame from '@/game/core/updateGame';
 import { GridRenderer } from '@/game/renderers/gridRenderer';
-import { getLinePropsFromConfig } from '@/physics/linearAnalysis';
-import { LaserConfig } from '@/types/game';
+import { AnchorPoint, getLaserAnchorPoints, getLinePropsFromConfig } from '@/physics/linearAnalysis';import { LaserConfig } from '@/types/game';
 import { createGlowMarker } from '@/utils/createGlowMarker';
 import { updateLaserFromInputs } from '@/utils/laser';
 
@@ -45,8 +44,15 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
   const prevKeysRef = useRef<{ [key: string]: boolean }>({});
   const timeRef = useRef<number>(0);
   const uiLayerRef = useRef<HTMLDivElement>(null);
+  const anchorContainerRef = useRef<PIXI.Container | null>(null);
+  const anchorMarkersRef = useRef<PIXI.Container[]>([]);
+  const previewMarkersRef = useRef<PIXI.Container[]>([]);
 
-  const isValidInput = (input: string, min = -100, max = 100) => {
+  const isValidInput = (
+    input: string,
+    min = GAME_CONFIG.DEFAULT_RANGE.MIN,
+    max = GAME_CONFIG.DEFAULT_RANGE.MAX
+  ) => {
     if (
       isNaN(Number(input)) ||
       !isFinite(Number(input)) ||
@@ -56,6 +62,43 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
     ) return false;
     return true;
   }
+
+  const syncMarkers = (
+    pool: PIXI.Container[],
+    points: AnchorPoint[],
+    defaultColor: number,
+    usePointColor = true
+  ) => {
+    const container = anchorContainerRef.current;
+    if (!container) return;
+
+    points.forEach((pt, i) => {
+      const targetColor = usePointColor ? pt.color : defaultColor;
+      let marker = pool[i] as (PIXI.Container & { _markerColor?: number }) | undefined;
+
+      if (!marker || marker._markerColor !== targetColor) {
+        if (marker) {
+          container.removeChild(marker);
+          marker.destroy({ children: true });
+        }
+        const newMarker = createGlowMarker({ x: 0, y: 0, color: targetColor }) as PIXI.Container & {
+          _markerColor?: number;
+        };
+        newMarker._markerColor = targetColor;
+        container.addChild(newMarker);
+        pool[i] = newMarker;
+        marker = newMarker;
+      }
+
+      marker.x = pt.x * TS;
+      marker.y = pt.y * TS;
+      marker.visible = true;
+    });
+
+    for (let i = points.length; i < pool.length; i++) {
+      pool[i].visible = false;
+    }
+  };
 
   const handlePrev = () => {
     if (lasers.length === 0) return;
@@ -74,6 +117,7 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
     if (previewLaserRef.current) {
       previewLaserRef.current.clear();
     }
+    syncMarkers(previewMarkersRef.current, [], GAME_CONFIG.ANCHOR_COLORS.PREVIEW, false);
     
     setLasers((prev) =>
       prev.map((laser) => (laser.id === id ? updateLaserFromInputs(laser, inputs) : laser))
@@ -103,9 +147,11 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
        .lineTo(lineProps.x2 * TS, lineProps.y2 * TS)
        .stroke({ 
          width: 3, 
-         color: 0xffaa00, 
+         color: GAME_CONFIG.ANCHOR_COLORS.PREVIEW, 
          alpha: 0.7 
        });
+
+       syncMarkers(previewMarkersRef.current, getLaserAnchorPoints(targetLaser, inputs), GAME_CONFIG.ANCHOR_COLORS.PREVIEW, false);
   
       return false;
     } catch (e) {
@@ -139,13 +185,6 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
             color: isFocused ? 0xff0044 : 0xff0000,
             alpha: 1.0,
           });
-  
-        if (isFocused) {
-          (g as unknown as { currentData: Record<string, string> }).currentData = config.inputs;
-          if (config.type === 'linear' && config.mode === 'slope-intercept') {
-            //pass
-          }
-        }
       });
     };
 
@@ -153,6 +192,9 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
     if (lasers.length > 0) {
       updateLasersRender(lasers);
     }
+
+    const focused = lasers[activeIndex];
+    syncMarkers(anchorMarkersRef.current, focused ? getLaserAnchorPoints(focused) : [], GAME_CONFIG.ANCHOR_COLORS.PRIMARY, true);
   }, [activeIndex, lasers]);
 
   useEffect(() => {
@@ -270,6 +312,10 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
       const gridRenderer = new GridRenderer();
       gridRenderer.draw();
       world.addChild(gridRenderer.container);
+
+      const anchorContainer = new PIXI.Container();
+      gridRenderer.container.addChild(anchorContainer);
+      anchorContainerRef.current = anchorContainer;
 
       const style = new PIXI.TextStyle({
         fontFamily: ['Yu Gothic'],
@@ -407,7 +453,7 @@ export default function GameCanvas({ stage, level, onGoal }: { stage: number, le
   }, [stage, level]);
 
   return (
-    <div style={{ position: 'relative', width: `${GAME_CONFIG.VIEW_W * TS}px`, height: `${GAME_CONFIG.VIEW_H * TS}px` }}>
+    <div style={{ position: 'relative', width: `${GAME_CONFIG.VIEW_W * TS}px`, height: `${GAME_CONFIG.VIEW_H * TS}px`, flexShrink: 0 }}>
       <div ref={containerRef} style={{ position: 'absolute' }} />
   
       <div 

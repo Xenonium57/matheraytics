@@ -1,5 +1,5 @@
 import GAME_CONFIG from '@/constants/gameConfig';
-import { LinearConfig, LinearSlopePointConfig, LinearSlopeInterceptConfig, LinearTwoPointsConfig } from '@/types/game';
+import { LaserConfig, LinearConfig, LinearSlopePointConfig, LinearSlopeInterceptConfig, LinearTwoPointsConfig } from '@/types/game';
 
 const W = GAME_CONFIG.WORLD_W;
 const H = GAME_CONFIG.WORLD_H;
@@ -160,4 +160,53 @@ export function getLinePropsFromConfig(
   } catch (e) {
     return null;
   }
+}
+
+export interface AnchorPoint {
+  x: number;
+  y: number;
+  color: number;
+  label?: string;
+}
+
+export function getLaserAnchorPoints(
+  config: LaserConfig,
+  customInputs: Record<string, string> = config.inputs ?? {}
+): AnchorPoint[] {
+  const inputs = { ...config.inputs, ...customInputs };
+
+  if (config.type === 'linear') {
+    switch (config.mode) {
+      case 'slope-intercept': {
+        const b = Number(inputs.intercept ?? config.intercept);
+        return Number.isFinite(b)
+          ? [{ x: 0, y: b, color: GAME_CONFIG.ANCHOR_COLORS.INTERCEPT, label: `(0, ${b})` }]
+          : [];
+      }
+      case 'slope-point': {
+        const x = Number(inputs.point_x ?? config.point.x);
+        const y = Number(inputs.point_y ?? config.point.y);
+        return Number.isFinite(x) && Number.isFinite(y)
+          ? [{ x, y, color: GAME_CONFIG.ANCHOR_COLORS.PRIMARY, label: `(${x}, ${y})` }]
+          : [];
+      }
+      case 'two-points': {
+        const points: AnchorPoint[] = [];
+        const p1x = Number(inputs.p1_x ?? config.p1.x);
+        const p1y = Number(inputs.p1_y ?? config.p1.y);
+        const p2x = Number(inputs.p2_x ?? config.p2.x);
+        const p2y = Number(inputs.p2_y ?? config.p2.y);
+
+        if (Number.isFinite(p1x) && Number.isFinite(p1y)) {
+          points.push({ x: p1x, y: p1y, color: GAME_CONFIG.ANCHOR_COLORS.PRIMARY, label: `P(${p1x}, ${p1y})` });
+        }
+        if (Number.isFinite(p2x) && Number.isFinite(p2y)) {
+          points.push({ x: p2x, y: p2y, color: GAME_CONFIG.ANCHOR_COLORS.SECONDARY, label: `Q(${p2x}, ${p2y})` });
+        }
+        return points;
+      }
+    }
+  }
+
+  return [];
 }

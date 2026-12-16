@@ -44,7 +44,7 @@ export class GridRenderer {
     g.lineTo(0,  maxH);
     g.moveTo(-maxW, 0);
     g.lineTo( maxW, 0);
-    g.stroke({...lineStyle, width: 5, alpha: 0.3});
+    g.stroke({...lineStyle, width: 3, alpha: 0.6});
   }
 
   public destroy() {

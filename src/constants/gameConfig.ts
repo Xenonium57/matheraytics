@@ -8,13 +8,13 @@ const GAME_CONFIG = {
     WIDTH: 0.39,
     HEIGHT: 0.39
   },
-  VIEW_W: 12,
-  VIEW_H: 8,
+  VIEW_W: 16,
+  VIEW_H: 10,
   WORLD_W: 100,
   WORLD_H: 100,
   DEFAULT_RANGE: {
-    MIN: -10000,
-    MAX: 10000
+    MIN: -10,
+    MAX: 10
   },
   CIRCLE_R: 0.2,
   ENABLE_PREVIEW: false,
@@ -25,6 +25,12 @@ const GAME_CONFIG = {
     JUMP_FORCE: 0.20,
     GRAVITY: -0.01,
     BOUNCE: 0.3,
+  },
+  ANCHOR_COLORS: {
+    PRIMARY: 0x00ffff,
+    SECONDARY: 0xff00ff,
+    INTERCEPT: 0xffaa00,
+    PREVIEW: 0x00ff88,
   }
 };
 

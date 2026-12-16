@@ -32,7 +32,7 @@ export default function GameScreen({initialStage = 1, initialLevel= 1 }: {initia
   };
 
   return (
-    <div style={{ position: 'relative', width: '100vh', height: '100%', overflow: 'hidden' }}>
+    <div style={{ position: 'relative', width: 'fit-content', height: 'fit-content', overflow: 'hidden' }}>
       <GameCanvas
         key={`${stage}-${level}`}
         stage={stage}

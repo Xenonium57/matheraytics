@@ -11,78 +11,80 @@ const PLAIN = [
 { x: 0, y: -GAME_CONFIG.WORLD_H, w: GAME_CONFIG.WORLD_W, h: GAME_CONFIG.WORLD_H - 1, color: 0x793c10 }
 ];
 
+const STAND = [
+  { x: 4, y: 0, w: 3, h: 1 },
+  { x: 5, y: 1, w: 1, h: 1 },
+]
+
 export const STAGES: StageMap = {
   1: {
     1: {
       id: 1,
       level: 1,
       stagePosition: {
-        start: {x: 1.5, y: 3.5},
+        start: {x: 1.5, y: 0.5},
         goal: {x: 10.5, y: 0.5}
       },
       platforms: [
         ...PLAIN,
-        { x: 6, y: 0, w: 3, h: 1 },
-        { x: 7, y: 1, w: 1, h: 1 },
+        ...STAND,
       ],
       lasers: addLasersInputs([{
           type: 'linear',
           mode: 'slope-point',
           slope: 1,
-          point: { x: 7.5, y: 0.5 },
+          point: { x: 5.5, y: 0.5 },
           editableParams: ['slope'],
         },
       ]),
       guides: [
         { x: 1.5, y: 0.5, text: "矢印キー又はWASDで移動\nRキーでリトライ" },
-        { x: 7.5, y: 2.5, text: "Gキーを押して式を表示し、\n直線の傾きを-1にしよう"},
+        { x: 5.5, y: 2.5, text: "Gキーを押して式を表示し、\n直線の傾きを-1にしよう"},
       ],
     }, 2: {
       id: 2,
       level: 2,
       stagePosition: {
-        start: {x: 1.5, y: 3.5},
+        start: {x: 1.5, y: 0.5},
         goal: {x: 10.5, y: 0.5}
       },
       platforms: [
         ...PLAIN,
-        { x: 6, y: 0, w: 3, h: 1 },
-        { x: 7, y: 1, w: 1, h: 1 },
+        ...STAND,
       ],
       lasers: addLasersInputs([{
           type: 'linear',
           mode: 'slope-point',
           slope: 1,
-          point: { x: 7.5, y: 0.5 },
+          point: { x: 5.5, y: 0.5 },
           editableParams: ['point_x'],
         },
       ]),
       guides: [
-        { x: 1.5, y: 0.5, text: "入力は-100以上100以下" },
+        { x: 1.5, y: 0.5, text: "入力は-10以上10以下" },
       ],
     }, 3: {
       id: 3,
       level: 3,
       stagePosition: {
-        start: {x: 1.5, y: 3.5},
+        start: {x: 1.5, y: 0.5},
         goal: {x: 10.5, y: 0.5}
       },
       platforms: [
         ...PLAIN,
-        { x: 6, y: 0, w: 3, h: 1 },
-        { x: 7, y: 1, w: 1, h: 1 },
+        ...STAND,
       ],
       lasers: addLasersInputs([{
           type: 'linear',
           mode: 'slope-point',
           slope: 1,
-          point: { x: 7.5, y: 0.5 },
+          point: { x: 5.5, y: 0.5 },
           editableParams: ['slope'],
         }, {
           type: 'linear',
           mode: 'slope-point',
           slope: 1,
-          point: { x: 7.5, y: 0.5 },
+          point: { x: 5.5, y: 0.5 },
           editableParams: ['point_y'],
         },
       ]),
@@ -93,19 +95,18 @@ export const STAGES: StageMap = {
       id: 4,
       level: 4,
       stagePosition: {
-        start: {x: 1.5, y: 3.5},
+        start: {x: 1.5, y: 0.5},
         goal: {x: 10.5, y: 0.5}
       },
       platforms: [
         ...PLAIN,
-        { x: 6, y: 0, w: 3, h: 1 },
-        { x: 7, y: 1, w: 1, h: 1 },
+        ...STAND,
       ],
       lasers: addLasersInputs([{
           type: 'linear',
           mode: 'two-points',
-          p1: {x: 7.5, y: 0.5},
-          p2: {x: 8.5, y: 1.5},
+          p1: {x: 5.5, y: 0.5},
+          p2: {x: 7.5, y: 1.5},
           editableParams: ['p2_x'],
         },
       ]),
@@ -113,19 +114,18 @@ export const STAGES: StageMap = {
       id: 5,
       level: 5,
       stagePosition: {
-        start: {x: 1.5, y: 3.5},
+        start: {x: 1.5, y: 0.5},
         goal: {x: 10.5, y: 0.5}
       },
       platforms: [
         ...PLAIN,
-        { x: 6, y: 0, w: 3, h: 1 },
-        { x: 7, y: 1, w: 1, h: 1 },
+        ...STAND,
       ],
       lasers: addLasersInputs([{
           type: 'linear',
           mode: 'slope-intercept',
-          slope: 1,
-          intercept: -7,
+          slope: -1,
+          intercept: 6,
           editableParams: ['intercept'],
         },
       ]),
