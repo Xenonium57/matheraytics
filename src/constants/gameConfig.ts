@@ -27,10 +27,10 @@ const GAME_CONFIG = {
     BOUNCE: 0.3,
   },
   ANCHOR_COLORS: {
-    PRIMARY: 0x00ffff,
+    PRIMARY: 0x00dd00,
     SECONDARY: 0xff00ff,
     INTERCEPT: 0xffaa00,
-    PREVIEW: 0x00ff88,
+    PREVIEW: 0xffffff,
   }
 };
 
