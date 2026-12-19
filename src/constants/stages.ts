@@ -125,7 +125,27 @@ export const STAGES: StageMap = {
           type: 'linear',
           mode: 'slope-intercept',
           slope: -1,
-          intercept: 6,
+          intercept: 10,
+          editableParams: ['intercept'],
+        },
+      ]),
+    }, 6: {
+      id: 6,
+      level: 6,
+      stagePosition: {
+        start: {x: 1.5, y: -3.5},
+        goal: {x: 14.5, y: -3.5}
+      },
+      platforms: [
+        { x: -GAME_CONFIG.WORLD_W, y: 0, w: GAME_CONFIG.WORLD_W * 2, h: 10, color: 0xb86526 },
+        { x: -GAME_CONFIG.WORLD_W, y: -5, w: GAME_CONFIG.WORLD_W * 2, h: 1 },
+        { x: -1, y: -4, w: 1, h: 4 },
+      ],
+      lasers: addLasersInputs([{
+          type: 'linear',
+          mode: 'slope-intercept',
+          slope: -1,
+          intercept: 10,
           editableParams: ['intercept'],
         },
       ]),
